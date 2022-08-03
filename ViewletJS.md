@@ -85,20 +85,37 @@ bootstrap();
 
 보통 우리는 위 코드를 보면 아래와 같은 예상을 합니다.
 1. 실행 중인 document에는 `container`라는 id를 가진 HTMLElement가 존재 할 것이다.
-2. ViewletJS는 `#container`라는 요소를 찾아서 내부에 정의된 특정 container component를 ReactJS를 통해 랜더링 할 것이다.
+2. ViewletJS는 `#container`라는 요소를 찾아서 내부에 정의된 로직에 의해 해당 모듈을 랜더링 할 것이다.
 
-일반적인 상황에서 위 코드는 우리의 예상대로 잘 동작합니다. 
+일반적인 상황에서 위 코드는 우리의 예상대로 잘 동작할 것입니다.
 
-그리고 위 코드는 암묵적으로 내부와 외부에 대한 경계를 구분하고 있습니다.
+<br/>
+<br/>
+
+그리고 위 코드는 자연스럽게 ViewletJS의 역할과 책임에 대한 정의를 하고 있습니다.
 
 <p align="center" width="100%">
     <img width="60%" src="https://github.com/dknam/viewlet-js/raw/main/docs/images/module_internal.png"> 
 </p>
 
 
+1. viewletjs.application 클래스의 생성자
+```ts
+new viewletjs.application("#container")
+```
+첫번째 코드에서 viewletjs.application 클래스의 생성자 파라미터로 `#cotainer` 라는 DOM의 id를 전달 함으로써 ViewletContainer가 랜더링될 위치에 대한 결정권은 외부에 있음을 의미합니다.
+
+2. viewletjs.application 인스턴스의 load() 메소드
+```ts
+app.load()
+```
+두번째 코드는 `#container` 하위 노드에 ViewletJS 모듈을 로딩하는 방법과 절차에 대한 책임은 ViewletJS 모듈에 있음을 의미합니다.
 
 
-그럼 예상 되는 주요 로직을 간단하게 구현해 봅시다.
+<br/>
+<br/>
+
+좀더 나가서 필요한 주요 로직을 간단하게 구현해 봅시다.
 
 [application.tsx]
 ```ts
@@ -128,9 +145,14 @@ export class ViewletContainer extends React.Component {
 }
 ```
 
-우리의 모듈은 잘 설계 되었고 의도한 잘 동작하고 있습니다.
+우리의 모듈은 의도한 대로 잘 동작하고 있습니다.
 
-그런데..
+ViewletJS 모듈은 ReactJS를 이용해 ViewletContainer 컴포넌트를 개발 하였고 사용자가 원하는 위치에 정확하게 랜더링 되어 동작하고 있습니다.
+
+<br/>
+<br/>
+
+:worried:그런데..
 
 앞으로 모바일(React-Native)에서도 ViewletJS를 이용해서 개발해야 하는 상황이 발생 했습니다.
 
@@ -139,16 +161,17 @@ export class ViewletContainer extends React.Component {
 <br/>
 <br/>
 
-### 2.1.2. 니꺼와 내꺼?
+### 2.2. 책임과 역할?
 
-지금까지 우리는 Web 환경에 대한 고려만 하고 모듈을 개발 했습니다.
+지금까지 우리는 웹 환경에 대한 고려만 하고 모듈을 개발 했습니다.
 
-현재의 ViewletJS 코드 내부에는 환경에 종속된 코드가 있습니다. 바로 `docuemnt`, `ReactDOM`과 같은 코드 입니다.
+하지만 이제는 모바일 환경에 대한 고려도 해야만 합니다.
 
-Web 환경만 생각한다면 `document`, 'ReactDOM`은 내것일수 있습니다.
+지금의 ViewletJS 코드 내부에는 웹 환경에 종속된 코드가 있습니다. 바로 `docuemnt`, `ReactDOM`과 같은 코드 입니다.
 
-하지만 모바일 환경, 노드 환경까지 생각한다면 `document`, `ReactDOM`은 더이상 내것이 아니여야 합니다.
+해당 코드는 웹 환경 이외의 환경에서는 제대로 동작하지 않습니다.
 
+<ins>더이상 해당 로직은 ViewletJS가 책임질 수 없게 되었습니다.</ins>
 
 
 
