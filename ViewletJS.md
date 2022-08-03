@@ -39,7 +39,7 @@ bootstrap();
 그리고 위 코드는 자연스럽게 ViewletJS의 역할과 책임에 대한 정의를 하고 있습니다.
 
 <p align="center" width="100%">
-    <img width="60%" src="https://github.com/dknam/viewlet-js/raw/main/docs/images/module_internal.png"> 
+    <img width="80%" src="https://github.com/dknam/viewlet-js/raw/main/docs/images/module_internal.png"> 
 </p>
 
 
