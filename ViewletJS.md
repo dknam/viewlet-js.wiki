@@ -2,10 +2,13 @@
     <img width="60%" src="https://github.com/dknam/viewlet-js/raw/main/docs/images/viewletjs-logo3.png"> 
 </p>
 
+ViewletJS는 멀티뷰를 지원하는 UI Framework입니다. react, vue, html등 다양한 도구를 사용하여 개발된 view를 랜더링 합니다.
+ 
+
 <br/>
 <br/>
 
-# 1. 프로젝트의 구성
+# 1. 모듈의 구성
 
 ViewletJS는 총 3개의 Mono-Repo로 구성됩니다.
 
@@ -54,6 +57,92 @@ ViewletJS는 기본 UI를 제공합니다. 기본 UI는 ReactJS로 개발 되었
 |:open_file_folder: viewlet-ui-component|alert, confirm, button, viewer 같은 기본 UI 컴포넌트|
 |:open_file_folder: viewlet-ui-handler|표준 GUI 모듈 제공(IViewletUI)|
 |:open_file_folder: viewlet-ui-container|react-redux 기반의 메인 컨테이너 컴포넌트|
+
+<br/>
+<br/>
+
+# 2. ViewletJS 모듈 설계
+
+모듈을 설계할때 중요한 것중 하나는 외부로 노출하는 인터페이스를 정의하는 것입니다. 모듈 외부로 노출되는 인터페스는 해당 모듈의 내부와 외부의 경계를 넘나드는 중요한 요소가 됩니다. 따라서 인터페이스를 정의할 때는 모듈 내부에서 알아서 처리해야 할 것과 외부에 의존하여 처리해야 할 것을 명확하게 구분하며 정의 해야 합니다. <ins>모듈의 내부와 외부의 경계를 구분하는 것은 곧 해당 모듈의 역할과 책임에 대해 정의하는 것과 같습니다.</ins> 책임과 역할에 대해 명확하게 정의된 모듈은 어떤 환경에서도 잘 동작하게 될것 입니다. ViewletJS의 외부 인터페이스를 설계하면서 ViewletJS의 역할과 책임에 대해 정의해 봅시다.
+
+
+<br/>
+<br/>
+
+## 2.1. 일단 생각대로 만들어 보자
+
+내부니 외부니, 역할이니 책임이니.. 들은대로 한번 정리해 보자.
+
+
+
+Application 모듈은 ViewletJS에서 외부로 노출하는 인터페이스를 제공합니다. 특정 환경에서 ViewletJS 컨테이너를 로딩하고, 등록된 특정 Viewlet을 랜더링(라우팅) 할수 있습니다.
+
+ViewletJS 모듈을 로딩하는 코드를 살표 봅시다. 아래 코드는 예제를 위한 pseudocode 입니다.
+
+```ts
+function bootstrap() {
+    const app = new viewletjs.application("#container")
+    app.load();  //ViewletContainer 로드
+}
+bootstrap();
+```
+보통 우리는 위 코드를 보면 아래와 같은 예상을 합니다.
+1. 실행 중인 document에는 `container`라는 id를 가진 HTMLElement가 존재 할 것이다.
+2. ViewletJS는 `#container`라는 요소를 찾아서 내부에 정의된 특정 container component를 ReactJS를 통해 랜더링 할 것이다.
+
+일반적인 상황에서 위 코드는 우리의 예상대로 잘 동작합니다. 
+
+그럼 예상 되는 주요 로직을 간단하게 구현해 봅시다.
+
+[application.tsx]
+```ts
+import { ViewletContainer } from "./ViewletContainer";
+
+export class Application {
+	constructor(public _container: string) {}
+
+	load() {
+		ReactDOM.render(
+            document.querySelector(`#${this._container}`), 
+            <ViewletContainer />);
+	}
+}
+
+```
+
+[viewlet_container.tsx]
+```ts
+import React from "react";
+
+export class ViewletContainer extends React.Component {
+
+    render() {
+        return <div>ViewletContainer</div>
+    }
+}
+```
+
+우리의 모듈은 잘 설계 되었고 의도한 잘 동작하고 있습니다.
+
+그런데..
+
+앞으로 모바일(React-Native)에서도 ViewletJS를 이용해서 개발해야 하는 상황이 발생 했습니다.
+
+과연 지금 우리의 모듈은 모바일에서도 잘 동작 할까요?
+
+<br/>
+<br/>
+
+### 2.1.2. 니꺼와 내꺼?
+
+지금까지 우리는 Web 환경에 대한 고려만 하고 모듈을 개발 했습니다.
+
+현재의 ViewletJS 코드 내부에는 환경에 종속된 코드가 있습니다. 바로 `docuemnt`, `ReactDOM`과 같은 코드 입니다.
+
+Web 환경만 생각한다면 `document`, 'ReactDOM`은 내것일수 있습니다.
+
+하지만 모바일 환경, 노드 환경까지 생각한다면 `document`, `ReactDOM`은 더이상 내것이 아니여야 합니다.
+
 
 
 
