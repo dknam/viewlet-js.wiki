@@ -2,13 +2,28 @@
     <img width="60%" src="https://github.com/dknam/viewlet-js/raw/main/docs/images/viewletjs-logo3.png"> 
 </p>
 
- <br/>
+<br/>
 <br/>
 
-# 1. 개발 기능 명세
+# 1. Overview
 
-viewletcontainer
-viewlet
+
+
+## 1.1. 용어 정의
+
+### ViewletContainer
+
+ViewletJS에서 제공하는 UI Container이다. 화면에 랜더링 될 영역을 표시한다(viewport)
+
+ViewletJS는 ViewletContaienr를 통해 Alert, Confirm, Layer등과 같은 기본 UI 기능을 제공한다.
+
+
+### viewlet
+
+ViewletContainer에 표시되는 최소 독립
+
+
+## 1.2. 기능 명세
 
 
 
