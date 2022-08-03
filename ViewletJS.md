@@ -103,7 +103,7 @@ export class ViewletContainer extends React.Component {
 
 우리의 모듈은 의도한 대로 잘 동작하고 있습니다.
 
-ViewletJS 모듈은 ReactJS를 이용해 ViewletContainer 컴포넌트를 개발 하였고 사용자가 원하는 위치에 정확하게 랜더링 되어 동작하고 있습니다.
+ViewletJS 모듈은 내부적으로 ReactJS를 이용해 ViewletContainer 컴포넌트를 개발하기로 하였고, 사용자가 원하는 위치에 정확하게 랜더링 되어 동작하고 있습니다.
 
 <br/>
 <br/>
