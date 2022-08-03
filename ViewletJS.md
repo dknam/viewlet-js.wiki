@@ -71,13 +71,9 @@ ViewletJS는 기본 UI를 제공합니다. 기본 UI는 ReactJS로 개발 되었
 
 ## 2.1. 일단 생각대로 만들어 보자
 
-내부니 외부니, 역할이니 책임이니.. 들은대로 한번 정리해 보자.
+가장 일반적으로 생각 할수 있는 모듈의 외부 인터페이스 구조는 아마 모듈을 로딩하고 해당 모듈을 실행하면서 필요한 옵션정보를 전달하는 형태의 구조일 것입니다.
 
-
-
-Application 모듈은 ViewletJS에서 외부로 노출하는 인터페이스를 제공합니다. 특정 환경에서 ViewletJS 컨테이너를 로딩하고, 등록된 특정 Viewlet을 랜더링(라우팅) 할수 있습니다.
-
-ViewletJS 모듈을 로딩하는 코드를 살표 봅시다. 아래 코드는 예제를 위한 pseudocode 입니다.
+우리가 만들려고 하는 ViewletJS를 빗대어 pseudocode를 작성해보면 아래와 같을 것입니다.
 
 ```ts
 function bootstrap() {
@@ -86,11 +82,21 @@ function bootstrap() {
 }
 bootstrap();
 ```
+
 보통 우리는 위 코드를 보면 아래와 같은 예상을 합니다.
 1. 실행 중인 document에는 `container`라는 id를 가진 HTMLElement가 존재 할 것이다.
 2. ViewletJS는 `#container`라는 요소를 찾아서 내부에 정의된 특정 container component를 ReactJS를 통해 랜더링 할 것이다.
 
 일반적인 상황에서 위 코드는 우리의 예상대로 잘 동작합니다. 
+
+그리고 위 코드는 암묵적으로 내부와 외부에 대한 경계를 구분하고 있습니다.
+
+<p align="center" width="100%">
+    <img width="60%" src="https://github.com/dknam/viewlet-js/raw/main/docs/images/module_internal.png"> 
+</p>
+
+
+
 
 그럼 예상 되는 주요 로직을 간단하게 구현해 봅시다.
 
