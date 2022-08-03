@@ -53,7 +53,7 @@ new viewletjs.application("#container")
 ```ts
 app.load()
 ```
-두번째 코드는 `#container` 하위 노드에 ViewletJS 모듈을 로딩하는 방법과 절차에 대한 책임은 ViewletJS 모듈에 있음을 의미합니다.
+두번째 코드는 `#container` 하위 노드에 ViewletJS 모듈을 로딩하는 것에 대한 책임은 ViewletJS 모듈에 있음을 의미합니다. 그것이 어떠한 방법이던지 외부 영역에서는 관심을 두지 않습니다. 오로지 ViewletJS의 내부에서 모든 것을 결정합니다.
 
 <br/>
 <br/>
