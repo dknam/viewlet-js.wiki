@@ -2,66 +2,10 @@
     <img width="60%" src="https://github.com/dknam/viewlet-js/raw/main/docs/images/viewletjs-logo3.png"> 
 </p>
 
-ViewletJS는 멀티뷰를 지원하는 UI Framework입니다. react, vue, html등 다양한 도구를 사용하여 개발된 view를 랜더링 합니다.
- 
-
-<br/>
+ <br/>
 <br/>
 
-# 1. 모듈의 구성
-
-ViewletJS는 총 3개의 Mono-Repo로 구성됩니다.
-
-|package|description|
-|------|---|
-|:open_file_folder: viewlet-application|ViewletJS 구성과 사용을 위한 주요 모듈을 제공하는 패키지|
-|:open_file_folder: viewlet-beans|bean을 등록할 수 있는 데코레이터를 제공하는 패키지|
-|:open_file_folder: viewlet-ui|Alert, Confirm, Popup frame, Layer와 같은 기본 UIKIT을 제공 하는 패키지|
-
-<br/>
-<br/>
-
-### 1.1. :open_file_folder: viewlet-application
-
-application 패키지에는 ViewletJS의 핵심 기능을 담당하는 Core 모듈과 사용자에게 노출 될 주요 인터페이스가 정의 되어 있습니다.
-
-|module|description|
-|------|---|
-|:page_facing_up: application_context.ts|ViewletJS의 global context입니다. global bean container역할|
-|:page_facing_up: viewlet_context.ts|viewlet 단위로 생성. 주로 viewlet 단위의 excutable, service등의 동작을 제어|
-|:page_facing_up: application_configurations.ts|ViewletJS의 주요 설정을 위한 helper 모듈|
-|:page_facing_up: application.ts|ViewletJS의 entry 포인트이며 사용자에 노출되는 interface를 제공|
-
-<br/>
-<br/>
-
-### 1.2. :open_file_folder: viewlet-beans
-
-|module|description|
-|------|---|
-|:page_facing_up: executable.ts|@executable 데코레이터를 제공하며 executable 모듈을 bean container에 등록|
-|:page_facing_up: service.ts|@service 데코레이터를 제공하며 service 모듈을 bean container에 등록|
-|:page_facing_up: viewlet.ts|@viewlet 데코레이터를 제공하며 viewlet모듈을 bean container에 등록|
-|:page_facing_up: component.ts|@component 데코레이터를 제공하며 component 모듈을 bean container에 등록|
-
-<br/>
-<br/>
-
-### 1.2. :open_file_folder: viewlet-ui
-
-ViewletJS는 기본 UI를 제공합니다. 기본 UI는 ReactJS로 개발 되었습니다.
-
-
-|module|description|
-|------|---|
-|:open_file_folder: viewlet-ui-component|alert, confirm, button, viewer 같은 기본 UI 컴포넌트|
-|:open_file_folder: viewlet-ui-handler|표준 GUI 모듈 제공(IViewletUI)|
-|:open_file_folder: viewlet-ui-container|react-redux 기반의 메인 컨테이너 컴포넌트|
-
-<br/>
-<br/>
-
-# 2. ViewletJS 모듈 설계
+# 1. ViewletJS 모듈 설계
 
 모듈을 설계할때 중요한 것중 하나는 외부로 노출하는 인터페이스를 정의하는 것입니다. 모듈 외부로 노출되는 인터페스는 해당 모듈의 내부와 외부의 경계를 넘나드는 중요한 요소가 됩니다. 따라서 인터페이스를 정의할 때는 모듈 내부에서 알아서 처리해야 할 것과 외부에 의존하여 처리해야 할 것을 명확하게 구분하며 정의 해야 합니다. <ins>모듈의 내부와 외부의 경계를 구분하는 것은 곧 해당 모듈의 역할과 책임에 대해 정의하는 것과 같습니다.</ins> 책임과 역할에 대해 명확하게 정의된 모듈은 어떤 환경에서도 잘 동작하게 될것 입니다. ViewletJS의 외부 인터페이스를 설계하면서 ViewletJS의 역할과 책임에 대해 정의해 봅시다.
 
@@ -69,7 +13,7 @@ ViewletJS는 기본 UI를 제공합니다. 기본 UI는 ReactJS로 개발 되었
 <br/>
 <br/>
 
-## 2.1. 일단 생각대로 만들어 보자
+## 1.1. 일단 생각대로 만들어 보자
 
 가장 일반적으로 생각 할수 있는 모듈의 외부 인터페이스 구조는 아마 모듈을 로딩하고 해당 모듈을 실행하면서 필요한 옵션정보를 전달하는 형태의 구조일 것입니다.
 
@@ -111,6 +55,18 @@ app.load()
 ```
 두번째 코드는 `#container` 하위 노드에 ViewletJS 모듈을 로딩하는 방법과 절차에 대한 책임은 ViewletJS 모듈에 있음을 의미합니다.
 
+<br/>
+<br/>
+
+이와같이 우리는 기본적으로 내부와 외부의 경계, 책임과 역할에 대한 정의를 내리고 있습니다.
+
+왜냐하면 그것은 프로그램을 만드는 기본적인 원칙이기 때문입니다.
+
+가장 작은 함수 단위의 로직이든, 대규모 어플리케이션의 아키텍처 레벨의 구조이든 그 원칙은 모두 동일합니다.
+  
+side-effect를 유발하는 특정 환경, 특정 모듈, 특정 로직 대한 의존성을 내부에서 외부로 옮겨김으로써,
+
+좀더 안정적이고 독립적으로 실행되는 좋은 프로그램을 만들수 있습니다.
 
 <br/>
 <br/>
@@ -161,17 +117,86 @@ ViewletJS 모듈은 ReactJS를 이용해 ViewletContainer 컴포넌트를 개발
 <br/>
 <br/>
 
-### 2.2. 책임과 역할?
+## 1.2. 책임과 역할의 변화
 
 지금까지 우리는 웹 환경에 대한 고려만 하고 모듈을 개발 했습니다.
 
 하지만 이제는 모바일 환경에 대한 고려도 해야만 합니다.
 
-지금의 ViewletJS 코드 내부에는 웹 환경에 종속된 코드가 있습니다. 바로 `docuemnt`, `ReactDOM`과 같은 코드 입니다.
+지금의 ViewletJS 코드 내부에는 특정 환경에 종속적인 코드가 있습니다. 
 
-해당 코드는 웹 환경 이외의 환경에서는 제대로 동작하지 않습니다.
+바로 `docuemnt`, `ReactDOM`과 같은 코드 입니다.
 
-<ins>더이상 해당 로직은 ViewletJS가 책임질 수 없게 되었습니다.</ins>
+해당 코드는 웹 환경에서만 동작합니다.
 
+<ins>이는 더이상 해당 코드를 ViewletJS가 책임질 수 없게 되었음을 의미합니다.</ins>
+
+<ins>ViewletJS 모듈은 모바일에서도 동작 해야 한다는 새로운 요구사항이 추가 되었으므로 그에 따른 역할과 책임에 대한 정의도 달라져야 합니다.</ins>
+
+<br/>
+<br/>
+
+## 1.3. 새로운 경계
+
+새로운 요구사항에 의해 ViewletJS의 내부와 
+
+
+
+
+<br/>
+<br/>
+
+# 2. 모듈의 구성
+
+ViewletJS는 총 3개의 Mono-Repo로 구성됩니다.
+
+|package|description|
+|------|---|
+|:open_file_folder: viewlet-application|ViewletJS 구성과 사용을 위한 주요 모듈을 제공하는 패키지|
+|:open_file_folder: viewlet-beans|bean을 등록할 수 있는 데코레이터를 제공하는 패키지|
+|:open_file_folder: viewlet-ui|Alert, Confirm, Popup frame, Layer와 같은 기본 UIKIT을 제공 하는 패키지|
+
+<br/>
+<br/>
+
+## 2.1. :open_file_folder: viewlet-application
+
+application 패키지에는 ViewletJS의 핵심 기능을 담당하는 Core 모듈과 사용자에게 노출 될 주요 인터페이스가 정의 되어 있습니다.
+
+|module|description|
+|------|---|
+|:page_facing_up: application_context.ts|ViewletJS의 global context입니다. global bean container역할|
+|:page_facing_up: viewlet_context.ts|viewlet 단위로 생성. 주로 viewlet 단위의 excutable, service등의 동작을 제어|
+|:page_facing_up: application_configurations.ts|ViewletJS의 주요 설정을 위한 helper 모듈|
+|:page_facing_up: application.ts|ViewletJS의 entry 포인트이며 사용자에 노출되는 interface를 제공|
+
+<br/>
+<br/>
+
+## 2.2. :open_file_folder: viewlet-beans
+
+|module|description|
+|------|---|
+|:page_facing_up: executable.ts|@executable 데코레이터를 제공하며 executable 모듈을 bean container에 등록|
+|:page_facing_up: service.ts|@service 데코레이터를 제공하며 service 모듈을 bean container에 등록|
+|:page_facing_up: viewlet.ts|@viewlet 데코레이터를 제공하며 viewlet모듈을 bean container에 등록|
+|:page_facing_up: component.ts|@component 데코레이터를 제공하며 component 모듈을 bean container에 등록|
+
+<br/>
+<br/>
+
+## 2.2. :open_file_folder: viewlet-ui
+
+ViewletJS는 기본 UI를 제공합니다. 기본 UI는 ReactJS로 개발 되었습니다.
+
+
+|module|description|
+|------|---|
+|:open_file_folder: viewlet-ui-component|alert, confirm, button, viewer 같은 기본 UI 컴포넌트|
+|:open_file_folder: viewlet-ui-handler|표준 GUI 모듈 제공(IViewletUI)|
+|:open_file_folder: viewlet-ui-container|react-redux 기반의 메인 컨테이너 컴포넌트|
+
+<br/>
+<br/>
 
 
