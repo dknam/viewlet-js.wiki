@@ -20,7 +20,7 @@ ViewletJS는 ViewletContaienr를 통해 Alert, Confirm, Layer등과 같은 기�
 
 ### viewlet
 
-ViewletContainer에 표시되는 최소 독립
+ViewletContainer 영역 내에 랜더링 되는 
 
 
 ## 1.2. 기능 명세
