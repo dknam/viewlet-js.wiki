@@ -11,19 +11,60 @@
 
 ## 1.1. 용어 정의
 
+### ViewletJS
+
+다양한 형태의 유저 인터페이스를 구성하기 위한 Javascript Framework
+
+
 ### ViewletContainer
 
-ViewletJS에서 제공하는 UI Container이다. 화면에 랜더링 될 영역을 표시한다(viewport)
+ViewletJS에서 제공하는 Main Container이다. 화면에 랜더링 될 영역을 표시한다(viewport)
 
 ViewletJS는 ViewletContaienr를 통해 Alert, Confirm, Layer등과 같은 기본 UI 기능을 제공한다.
 
+ViewletContainer는 React와 React-Redux로 개발되었다.
 
-### viewlet
 
-ViewletContainer 영역 내에 랜더링 되는 
+### Viewlet
+
+독립성을 가진 유저 인터페이스의 최소 단위이다.
+
+각 viewlet은 다양한 형태의 라이브러리를 이용하여 개발가능하며, ViewletContainer에 의해 화면에 배치된다.
+
+### Viewer
+
+ViewletContainer와 Viewlet을 연결하는 물리적인 인터페이스 역할을 한다.
+
+ViewletContainer는 Viewer를 통해 각 Viewlet을 배치하고, Viewlet은 Viewer를 통해서 랜더링 된다.
+
+Viewer는 React로 개발된 Component이다.
+
+### ApplicationContext
+
+ViewletJS의 global context이며, application 단위의 bean container 역할을 한다.
+
+### ViewletContext
+
+Viewlet 단위의 context이며 주로 Viewlet 단위의 bean container 역할을 한다.
+
+ApplicationContext를 통해 생성된다.
 
 
 ## 1.2. 기능 명세
+
+### 1.2.1 ViewletJS는 여러 Viewlet을 자유롭게 배치할 수 있다.
+
+ViewletJS는 SingleView, SplitView, EmbededView, PopupView등을 지원한다.
+
+<p align="center" width="100%">
+    <img width="80%" src="https://github.com/dknam/viewlet-js/raw/main/docs/images/viewletjs-viewconcept.png"> 
+</p>
+
+
+
+
+
+
 
 
 
@@ -36,7 +77,7 @@ ViewletContainer 영역 내에 랜더링 되는
 <br/>
 <br/>
 
-## 1.1. 일단 생각대로 만들어 보자
+## 1.1. 기본 구조
 
 가장 일반적으로 생각 할수 있는 모듈의 외부 인터페이스 구조는 아마 모듈을 로딩하고 해당 모듈을 실행하면서 필요한 옵션정보를 전달하는 형태의 구조일 것입니다.
 
