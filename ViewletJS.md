@@ -222,11 +222,9 @@ app.load()
 ```
 두번째 코드는 `#container` 하위 노드에 ViewletJS를 로딩하는 것에 대한 책임은 ViewletJS 내부에 있음을 의미합니다. 그것이 어떠한 방법이던지 사용자는 관심을 두지 않습니다. 오로지 ViewletJS의 내부에서 모든 것을 결정합니다.
 
-
 <br/>
 <br/>
 
-## 2.1.3. 경계 변경
 
 좀더 나가서 필요한 주요 로직을 간단하게 구현해 봅시다.
 
@@ -265,6 +263,9 @@ ViewletJ는 내부적으로 ReactJS를 이용해 ViewletContainer 컴포넌트�
 <br/>
 <br/>
 
+### 2.1.3. 경계 변경
+
+
 :worried:그런데..
 
 앞으로 모바일(React-Native)에서도 ViewletJS를 이용해서 개발해야 하는 상황이 발생 했습니다.
@@ -289,6 +290,14 @@ ViewletJ는 내부적으로 ReactJS를 이용해 ViewletContainer 컴포넌트�
 <br/>
 <br/>
 
+```typescript
+function bootstrap() {
+    const app = new viewletjs.application({
+    })
+    app.load();  //ViewletContainer 로드
+}
+bootstrap();
+```
 
 
 # 2. 모듈의 구성
