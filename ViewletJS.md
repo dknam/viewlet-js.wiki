@@ -172,7 +172,7 @@ function calcDeliveryFee(totoal_price: number, distance: number, delivery_fee_pe
 
 모든 프로그램은 경계를 갖습니다. 그 프로그램이 크건 작건, 복잡하건 단순하건 모두 동일합니다.
 
-그 경계는 함수의 arguments, 라이브러리의 API, 어플리케이션의 configuration.xml등과 같이 각 프로그램의 형태에 따라 다양한 형태로 표현됩니다.
+그 경계는 함수의 arguments, 라이브러리의 API, 어플리케이션의 configuration.xml등과 같이 각 프로그램의 목적에 따라 다양한 형태로 표현됩니다.
 
 사용자는 제공자가 정의한 경계의 표현에 따라 각각의 역할과 책임에 대해 인지 할수 있습니다.
 
