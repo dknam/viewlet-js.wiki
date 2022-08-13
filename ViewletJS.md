@@ -130,8 +130,6 @@ function calcDeliveryFee(totoal_price: number, distance: number) {
 <br/>
 <br/>
 
-## 2.2. 경계 변경
-
 그런데, 무료 배송 가능 구매 금액 20,000원으로 변경되면 어떻게 될까요?
 
 우리는 `calcDeliveryFee` 함수를 아래와 같이 변경할 수 있습니다.
@@ -170,7 +168,7 @@ function calcDeliveryFee(totoal_price: number, distance: number, delivery_fee_pe
 <br/>
 <br/>
 
-## 2.3. 경계 표현(external interface)
+## 2.2. 경계 표현(external interface)
 
 모든 프로그램은 경계를 갖습니다. 그 프로그램이 크건 작건, 복잡하건 단순하건 모두 동일합니다.
 
@@ -223,9 +221,10 @@ app.load()
 두번째 코드는 `#container` 하위 노드에 ViewletJS를 로딩하는 것에 대한 책임은 ViewletJS 내부에 있음을 의미합니다. 그것이 어떠한 방법이던지 사용자는 관심을 두지 않습니다. 오로지 ViewletJS의 내부에서 모든 것을 결정합니다.
 
 
+<br/>
+<br/>
 
-<br/>
-<br/>
+## 2.3. 경계 변경
 
 좀더 나가서 필요한 주요 로직을 간단하게 구현해 봅시다.
 
@@ -259,7 +258,7 @@ export class ViewletContainer extends React.Component {
 
 우리의 모듈은 의도한 대로 잘 동작하고 있습니다.
 
-ViewletJS 모듈은 내부적으로 ReactJS를 이용해 ViewletContainer 컴포넌트를 개발하기로 하였고, 사용자가 원하는 위치에 정확하게 랜더링 되어 동작하고 있습니다.
+ViewletJ는 내부적으로 ReactJS를 이용해 ViewletContainer 컴포넌트를 개발하기로 하였고, 사용자가 원하는 위치에 정확하게 랜더링 되어 동작하고 있습니다.
 
 <br/>
 <br/>
@@ -268,14 +267,10 @@ ViewletJS 모듈은 내부적으로 ReactJS를 이용해 ViewletContainer 컴포
 
 앞으로 모바일(React-Native)에서도 ViewletJS를 이용해서 개발해야 하는 상황이 발생 했습니다.
 
-과연 지금 우리의 모듈은 모바일에서도 잘 동작 할까요?
+과연 지금 코드로 모바일에서도 잘 동작 할까요?
 
-<br/>
-<br/>
 
-## 1.2. 책임과 역할의 변화
-
-지금까지 우리는 웹 환경에 대한 고려만 하고 모듈을 개발 했습니다.
+지금까지 우리는 웹 환경에 대한 고려만 하고 개발 했습니다.
 
 하지만 이제는 모바일 환경에 대한 고려도 해야만 합니다.
 
@@ -287,20 +282,12 @@ ViewletJS 모듈은 내부적으로 ReactJS를 이용해 ViewletContainer 컴포
 
 <ins>이는 더이상 해당 코드를 ViewletJS가 책임질 수 없게 되었음을 의미합니다.</ins>
 
-<ins>ViewletJS 모듈은 모바일에서도 동작 해야 한다는 새로운 요구사항이 추가 되었으므로 그에 따른 역할과 책임에 대한 정의도 달라져야 합니다.</ins>
+<ins>ViewletJS는 모바일에서도 동작 해야 한다는 새로운 요구사항이 추가 되었으므로 그에 따른 역할과 책임에 대한 정의도 달라져야 합니다.</ins>
 
 <br/>
 <br/>
 
-## 1.3. 새로운 경계
 
-새로운 요구사항에 의해 ViewletJS의 내부와 
-
-
-
-
-<br/>
-<br/>
 
 # 2. 모듈의 구성
 
