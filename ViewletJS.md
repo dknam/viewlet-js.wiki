@@ -85,7 +85,7 @@ Viewlet은 IViewletAdoptor 인터페이스를 통해 다양한 형태로 구성�
 ReactJS, VueJS, HTML등을 사용해 다양한 방법으로 유저 인터페이스를 개발할 수 있습니다.
 
 <p align="" width="50%">
-    <img width="80%" src="https://github.com/dknam/viewlet-js/raw/main/docs/images/viewletjs-iviewletadoptor.png"> 
+    <img width="30%" src="https://github.com/dknam/viewlet-js/raw/main/docs/images/viewletjs-iviewletadoptor.png"> 
 </p>
 
 
