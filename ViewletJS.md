@@ -68,7 +68,9 @@ ViewletJS는 SingleView, SplitView, EmbededView, PopupView등을 지원 합니�
 
 ### 1.2.2 ViewletJS는 기본 UI 기능을 제공 합니다.
 
-ViewletJS는 기본 UI 기능을 포함하고 있다. ViewletJS의 UI 모듈은 ReactJS로 개발되었으며 각 Viewlet은 Viewlet-UI-Handler 모듈을 통해 기본적인 UI 기능을 사용 할수 있습니다.
+ViewletJS는 기본 UI 기능을 포함하고 있습니다. 
+
+ViewletJS의 UI 모듈은 ReactJS로 개발되었으며 각 Viewlet은 Viewlet-UI-Handler 모듈을 통해 기본적인 UI 기능을 사용 할수 있습니다.
 
 <p align="" width="100%">
     <img width="80%" src="https://github.com/dknam/viewlet-js/raw/main/docs/images/viewletjs-ui-handler.png"> 
@@ -95,6 +97,72 @@ ReactJS, VueJS, HTML등을 사용해 다양한 방법으로 유저 인터페이�
 
 
 # 2. ViewletJS 설계
+
+ViewletJS을 처음부터 개발해 나가면서 프레임워크의 설계 방법, 의존성 주입을 위한 여러 도구, 각 Layer 간의 커뮤니케이션 방법등 다양한 개발 패턴에 대해 학습해 봅니다.
+
+## 2.1. 역할과 책임
+
+프로그램(로직)을 구현하는 것은 내부와 외부의 경계를 지속적으로 설정해 가는 과정입니다.
+
+구매 금액에 따른 배송비를 책정하는 아주 간단한 함수를 하나 예를 들어 보겠습니다.
+
+```ts
+function calcDeliveryFee(totoal_price: number, distance: number) {
+    if (totoal_price> 30000) {
+        return 0;
+    } else {
+        return distance * 1000;
+    }
+}
+```
+
+위 함수는 구매한 금액이 30,000원 이상이면 배송비는 무료이고, 그 이하면 1km당 1,000원의 배송비를 책정하는 정책을 구현했습니다.
+
+무료 배송 가능 구매 금액, km당 배송비는 `calcDeliveryFee` 함수 내부에 정의되어 있고. 전체 구매 금액과 배송 거리는 함수 외부에 정의 되어있습니다.
+
+이는 곧 `calcDeliveryFee` 함수 역할과 책임은 아래와 같음을 나타냅니다.
+
+- 책임: 무료 배송 가능 금액과 거리당 배송비 책정
+- 역할: 총 구매 금액과 배송 거리에 따른 배송비 산출
+
+또 자연스럽게 각 개별 구매 내역을 통한 전체 구매 금액 산정, 배송 거리 산정 기준 등에 대한 책임은 `calcDeliveryFee` 함수를 사용하는 곳에 있음을 말하고 있습니다.
+
+<br/>
+<br/>
+
+그런데, 무료 배송 가능 구매 금액 20,000원으로 변경되면 어떻게 될까요?
+
+우리는 `calcDeliveryFee` 함수를 아래와 같이 변경할 수 있습니다.
+
+```ts
+function calcDeliveryFee(totoal_price: number, distance: number, delivery_fee_per_distance: number) {
+    if (totoal_price> 30000) {
+        return 0;
+    } else {
+        return distance * delivery_fee_per_distance;
+    }
+}
+```
+
+이제 더이상 거리당 배송비를 책정하는 것은 `calcDeliveryFee`의 책임이 아닙니다.
+
+우리는 이렇게 `calcDeliveryFee` 함수의 `arguments`를 변경함으로써 해당 함수의 역할과 책임에 대해 새롭게 정의 하였습니다.
+
+<br/>
+<br/>
+
+
+프로그래밍을 한다는 것은 내가 할 수 있는 것과 내가 하지 못하는 것에 대한 경계를 확정해 나가는 과정입니다.
+
+다양한 플랫폼에서 잘 동작하게 개발된 라이브러리이든, 
+
+협력, 역할, 책임론에 입각하여 정교하게 잘 설계된 객체지향 적인 어플리케이션 아키텍처이든,
+
+모두 마찬 가지입니다.
+
+
+또한 그 경계를 넘나 들며 
+
 
 
 
