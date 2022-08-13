@@ -100,7 +100,7 @@ ReactJS, VueJS, HTML등을 사용해 다양한 방법으로 유저 인터페이�
 
 ViewletJS을 처음부터 개발해 나가면서 프레임워크의 설계 방법, 의존성 주입을 위한 여러 도구, 각 Layer 간의 커뮤니케이션 방법등 다양한 개발 패턴에 대해 학습해 봅니다.
 
-## 2.1. 책임과 역할
+## 2.1. 경계 설정
 
 프로그램(로직)을 구현하는 것은 내부와 외부의 경계를 지속적으로 설정해 가는 과정입니다.
 
@@ -130,6 +130,8 @@ function calcDeliveryFee(totoal_price: number, distance: number) {
 <br/>
 <br/>
 
+## 2.2. 경계 변경
+
 그런데, 무료 배송 가능 구매 금액 20,000원으로 변경되면 어떻게 될까요?
 
 우리는 `calcDeliveryFee` 함수를 아래와 같이 변경할 수 있습니다.
@@ -146,11 +148,10 @@ function calcDeliveryFee(totoal_price: number, distance: number, delivery_fee_pe
 
 이제 더이상 거리당 배송비를 책정하는 것은 `calcDeliveryFee`의 책임이 아닙니다.
 
-<ins>우리는 이렇게 `calcDeliveryFee` 함수의 `arguments`를 변경함으로써 해당 함수의 역할과 책임에 대해 새롭게 정의 하였습니다.</ins>
+<ins>우리는 이렇게 `calcDeliveryFee` 함수의 경계(`arguments`)를 변경함으로써 해당 함수의 역할과 책임에 대해 새롭게 정의 하였습니다.</ins>
 
 <br/>
 <br/>
-
 
 프로그래밍이란, 내가 할 수 있는 것과 하지 못하는 것에 대한 경계를 명확하게 구분해가는 과정입니다.
 
@@ -164,24 +165,23 @@ function calcDeliveryFee(totoal_price: number, distance: number, delivery_fee_pe
 
 아무리 정교하게 작성된 알고리즘도 예측할수 없는 상수에 대한 처리는 할 수 없습니다. 
 
-외부 환경에 의존적인 코드를 내부에서 외부로 옮겨가며 그 경계에 대한 정의를 명확하게 해 나가는 것이 프로그램 설계의 시작입니다.
+외부 환경에 의존적인 코드를 내부에서 외부로 옮겨가며 그 경계를 새롭게 정의해 가는 것이 오랜 생명력을 가지는 프로그램을 만드는 방법입니다.
+
+<br/>
+<br/>
+
+## 2.3. 경계 표현(external interface)
+
+모든 프로그램은 경계를 갖습니다. 그 프로그램이 크건 작건, 복잡하건 단순하건 모두 동일합니다.
 
 그 경계는 함수의 arguments, 라이브러리의 API, 어플리케이션의 configuration.xml등과 같이 각 프로그램의 형태에 따라 다양한 형태로 표현됩니다.
 
+사용자는 제공자가 정의한 경계의 표현에 따라 각각의 역할과 책임에 대해 인지 할수 있습니다.
 
 <br/>
 <br/>
 
-## 2.2. 경계 설정
-
-<br/>
-<br/>
-
-## 1.1. 기본 구조
-
-가장 일반적으로 생각 할수 있는 모듈의 외부 인터페이스 구조는 아마 모듈을 로딩하고 해당 모듈을 실행하면서 필요한 옵션정보를 전달하는 형태의 구조일 것입니다.
-
-우리가 만들려고 하는 ViewletJS를 빗대어 pseudocode를 작성해보면 아래와 같을 것입니다.
+아주 간단한 예를 보겠습니다.
 
 ```ts
 function bootstrap() {
@@ -191,9 +191,12 @@ function bootstrap() {
 bootstrap();
 ```
 
+위 코드는 우리가 만들 ViewletJS 프레임워크의 pseudocode입니다.
+
 보통 우리는 위 코드를 보면 아래와 같은 예상을 합니다.
 1. 실행 중인 document에는 `container`라는 id를 가진 HTMLElement가 존재 할 것이다.
-2. ViewletJS는 `#container`라는 요소를 찾아서 내부에 정의된 로직에 의해 해당 모듈을 랜더링 할 것이다.
+2. ViewletJS는 `#container`라는 요소를 찾아서 내부에 정의된 로직에 랜더링 할 것이다.
+
 
 일반적인 상황에서 위 코드는 우리의 예상대로 잘 동작할 것입니다.
 
@@ -207,30 +210,19 @@ bootstrap();
 </p>
 
 
-1. viewletjs.application 클래스의 생성자
+#### 1. viewletjs.application 클래스의 생성자
 ```ts
 new viewletjs.application("#container")
 ```
-첫번째 코드에서 viewletjs.application 클래스의 생성자 파라미터로 `#cotainer` 라는 DOM의 id를 전달 함으로써 ViewletContainer가 랜더링될 위치에 대한 결정권은 외부에 있음을 의미합니다.
+첫번째 코드에서 viewletjs.application 클래스의 생성자 파라미터로 `#cotainer` 라는 DOM의 id를 전달 함으로써 ViewletContainer가 랜더링될 위치에 대한 결정권은 외부에 있음을 나타냅니다.
 
-2. viewletjs.application 인스턴스의 load() 메소드
+#### 2. viewletjs.application 인스턴스의 load() 메소드
 ```ts
 app.load()
 ```
-두번째 코드는 `#container` 하위 노드에 ViewletJS 모듈을 로딩하는 것에 대한 책임은 ViewletJS 모듈에 있음을 의미합니다. 그것이 어떠한 방법이던지 외부 영역에서는 관심을 두지 않습니다. 오로지 ViewletJS의 내부에서 모든 것을 결정합니다.
+두번째 코드는 `#container` 하위 노드에 ViewletJS를 로딩하는 것에 대한 책임은 ViewletJS 내부에 있음을 의미합니다. 그것이 어떠한 방법이던지 사용자는 관심을 두지 않습니다. 오로지 ViewletJS의 내부에서 모든 것을 결정합니다.
 
-<br/>
-<br/>
 
-이와같이 우리는 기본적으로 알게 모르게 내부와 외부의 경계, 책임과 역할에 대한 정의를 내리고 있습니다.
-
-왜냐하면 그것은 프로그램을 만드는 기본적인 원칙이기 때문입니다.
-
-가장 작은 함수 단위의 로직이든, 대규모 어플리케이션의 아키텍처 레벨의 구조이든 그 원칙은 모두 동일합니다.
-  
-side-effect를 유발하는 특정 환경, 특정 모듈, 특정 로직 대한 의존성을 내부에서 외부로 옮겨김으로써,
-
-좀더 안정적이고 독립적으로 실행되는 좋은 프로그램을 만들수 있습니다.
 
 <br/>
 <br/>
