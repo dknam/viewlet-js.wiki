@@ -11,14 +11,16 @@
 
 <ins>`vscode`의 viewlet, slit view등과 같은 Layout System에 영감을 받아 이 프로젝트는 시작 되었습니다.</ins>
 
-##### [viewlet]
+<b>[viewlet]</b>
 
 >(computing) In certain content management systems, a region of a page where customizable content can be rendered.<br/><br/>
 >(컴퓨팅) 특정 콘텐츠 관리 시스템에서 사용자 지정 가능한 콘텐츠를 렌더링할 수 있는 페이지 영역
 
-vscode가 파일의 확장자를 기반으로 각 파일 확장자에 정의된 프로토콜에 따라 독립적인 기능을 실행하는 것 처럼,
+vscode를 포함한 대부분의 IDE에서 제공하는 code editor layout 시스템을 web page layout에 적용해보려고 합니다. 
 
-ViewletJS를 통해 다양한 라이브러리로 개발된 여러 페이지를 각각 정의한 파이프라인에 따라 독립적으로 실행되는 환경을 구성하려 합니다.
+IDE의 code editor는 각 파일의 확장자를 기반으로 서로 다르게 정의된 여러 기능들을 통합하여 관리하고 있습니다. 
+
+ViewletJS는 다양한 방법(ReactJS, VueJS, html등)으로 개발된 웹 페이지를 통합하여 관리(배치, 랜더링등) 할 수 있는 개발 환경을 제공하려 합니다.
 
 <p align="" width="100%">
     <img width="35%" src="https://github.com/dknam/viewlet-js/raw/main/docs/images/viewletjs-concept.png"> 
@@ -39,6 +41,17 @@ ViewletJS는 vscode 내부적으로 적용된 여러 패턴과 기법들을 학�
 2. typescript decorator를 활용한 dependency injection 패턴을 구현해 봅니다.
 
 3. Observer 패턴을 활용해 인접한 계층 간의 communication을 위한 push service를 구현해 봅니다.(disposable, observable)
+
+<br/>
+<br/>
+
+#### Next Step
+
+위 목표가 달성 되면 웹페이지를 배치, 랜더링 할 수 있는 기본적인 환경이 구성 됩니다.
+
+그 이후는, 
+
+ViewletService의 고도화, MonoRepo 환경 구성, 통합 개발 환경 구축(통합 빌더, vscode-extension, TDD 적용)등으로 확장해 나갈 예정입니다.
 
 <br/>
 <br/>
