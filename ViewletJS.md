@@ -7,7 +7,26 @@
 
 # 1. Overview
 
-ViewletJS는 vscode에 영감을 얻어 시작된 프로젝트입니다. 
+#### Concept
+
+<ins>`vscode`의 viewlet, slit view등과 같은 Layout System에 영감을 받아 이 프로젝트는 시작 되었습니다.</ins>
+
+##### [viewlet]
+
+>(computing) In certain content management systems, a region of a page where customizable content can be rendered.<br/><br/>
+>(컴퓨팅) 특정 콘텐츠 관리 시스템에서 사용자 지정 가능한 콘텐츠를 렌더링할 수 있는 페이지 영역
+
+vscode가 파일의 확장자를 기반으로 각 파일 확장자에 정의된 프로토콜에 따라 독립적인 기능을 실행하는 것 처럼,
+
+ViewletJS를 통해 다양한 라이브러리로 개발된 여러 페이지를 각각 정의한 파이프라인에 따라 독립적으로 실행되는 환경을 구성하려 합니다.
+
+<p align="" width="100%">
+    <img width="35%" src="https://github.com/dknam/viewlet-js/raw/main/docs/images/viewletjs-concept.png"> 
+</p>
+
+<br/><br/>
+
+#### Goal
 
 ViewletJS는 vscode 내부적으로 적용된 여러 패턴과 기법들을 학습하여 실제 프로젝트에 적용해 보는 것을 목표로 합니다.
 
@@ -20,7 +39,6 @@ ViewletJS는 vscode 내부적으로 적용된 여러 패턴과 기법들을 학�
 2. typescript decorator를 활용한 dependency injection 패턴을 구현해 봅니다.
 
 3. Observer 패턴을 활용해 인접한 계층 간의 communication을 위한 push service를 구현해 봅니다.(disposable, observable)
-
 
 <br/>
 <br/>
