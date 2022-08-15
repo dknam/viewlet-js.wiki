@@ -7,7 +7,23 @@
 
 # 1. Overview
 
+ViewletJS는 vscode에 영감을 얻어 시작된 프로젝트입니다. 
 
+ViewletJS는 vscode 내부적으로 적용된 여러 패턴과 기법들을 학습하여 실제 프로젝트에 적용해 보는 것을 목표로 합니다.
+
+물론, 추후 학습 수준을 넘어 production 레벨로 발전시켜 나갈 예정입니다. 
+
+그 시작의 첫 번째 목표는 아래와 같습니다.
+
+1. vscode가 제공하는 기본적인 code editor layout management system을 web page layout management system으로 확장해 봅니다.
+
+2. typescript decorator를 활용한 dependency injection 패턴을 구현해 봅니다.
+
+3. Observer 패턴을 활용해 인접한 계층 간의 communication을 위한 push service를 구현해 봅니다.(disposable, observable)
+
+
+<br/>
+<br/>
 
 ## 1.1. 용어 정의
 
